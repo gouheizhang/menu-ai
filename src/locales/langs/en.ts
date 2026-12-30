@@ -1,4 +1,16 @@
 const en = {
+  dashboard: {
+    menu: "Menu",
+    numberedMenu: "Menu {{number}}",
+    logo: "Menu AI logo",
+    openSidebar: "Open sidebar",
+    closeSidebar: "Close sidebar",
+    ingredientPrompt: "Enter here the ingredients you have at home",
+    generateMenu: "Generate Menu",
+    ingredientCount_one: "{{count}} ingredient",
+    ingredientCount_other: "{{count}} ingredients",
+    duration: "{{duration}} min",
+  },
   onboarding: {
     goal: {
       title: "What is your goal?",

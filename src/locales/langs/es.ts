@@ -1,4 +1,16 @@
 const es = {
+  dashboard: {
+    menu: "Menú",
+    numberedMenu: "Menú {{number}}",
+    logo: "Logotipo de Menu AI",
+    openSidebar: "Abrir barra lateral",
+    closeSidebar: "Cerrar barra lateral",
+    ingredientPrompt: "Escribe los ingredientes que tienes en casa",
+    generateMenu: "Generar menú",
+    ingredientCount_one: "{{count}} ingrediente",
+    ingredientCount_other: "{{count}} ingredientes",
+    duration: "{{duration}} min",
+  },
   onboarding: {
     goal: {
       title: "¿Cuál es tu objetivo?",
