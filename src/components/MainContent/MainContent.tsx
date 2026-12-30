@@ -1,3 +1,4 @@
+import useLocales from "@/locales/useLocales";
 import React, { useEffect } from "react";
 import FormProvider from "../RHF/FormProvider";
 import { useForm } from "react-hook-form";
@@ -18,6 +19,7 @@ type FormProps = {
 
 //TODO: Premium feature save menu in db with prisma (move Menu type to prisma)
 export default function MainContent() {
+  const { translate } = useLocales();
   const [recipes, setRecipes] = React.useState<IMenu[]>([]);
   const storageAvailable = localStorageAvailable();
   const { completion, complete, isLoading } = useCompletion();
@@ -76,14 +78,14 @@ export default function MainContent() {
         <div className="relative">
           <div className="overflow-hidden rounded-lg border border-gray-300 shadow-sm focus-within:border-gray-500 focus-within:ring-1 focus-within:ring-gray-500">
             <label htmlFor="prompt" className="sr-only">
-              Menu
+              {translate("dashboard.menu")}
             </label>
             <TextArea
               rows={3}
               name="prompt"
               id="prompt"
               intent="menu"
-              placeholder="Enter here the ingredients you have at home"
+              placeholder={translate("dashboard.ingredientPrompt")}
               fullWidth
             />
             <div aria-hidden="true">
@@ -106,7 +108,7 @@ export default function MainContent() {
                 isLoading={isLoading}
                 disabled={isLoading}
               >
-                Generate Menu
+                {translate("dashboard.generateMenu")}
               </Button>
             </div>
           </div>
