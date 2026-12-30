@@ -1,6 +1,8 @@
+import useLocales from "@/locales/useLocales";
 import { type IMenu } from "@/@types/common";
 
 export default function MenuCard(menu: IMenu) {
+  const { translate } = useLocales();
   const totalIngredients = Object.keys(menu.ingredients).length;
 
   return (
@@ -18,7 +20,11 @@ export default function MenuCard(menu: IMenu) {
       <div className="absolute inset-0 -z-10 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
 
       <div className="flex flex-wrap items-center gap-y-1 overflow-hidden text-sm leading-6 text-gray-300">
-        <div className="mr-8">{`${menu.type} · ${totalIngredients} ingredients · ${menu.duration} min`}</div>
+        <div className="mr-8">
+          {menu.type} ·{" "}
+          {translate("dashboard.ingredientCount", { count: totalIngredients })}{" "}
+          · {translate("dashboard.duration", { duration: menu.duration })}
+        </div>
       </div>
       <h3 className="mt-3 text-lg font-semibold leading-6 text-white">
         <a href={menu.slug}>
